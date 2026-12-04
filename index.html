@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Banco Azul · Atualização de segurança</title>
+<meta name="robots" content="noindex" />
+<style>
+  :root { --azul: #1f4fa0; --tinta: #1f2328; --suave: #59636e; --linha: #d0d7de; --fundo: #f4f7fc; --painel: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --azul: #4f7fd0; --tinta: #e6edf3; --suave: #9198a1; --linha: #30363d; --fundo: #0d1117; --painel: #151b23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--fundo); }
+  header { background: var(--azul); color: #fff; padding: 16px; }
+  header .marca { max-width: 960px; margin: 0 auto; font-size: 22px; font-weight: 800; letter-spacing: .02em; }
+  main { max-width: 440px; margin: 32px auto; padding: 0 16px 120px; }
+  .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 22px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .urgente { color: #cf222e; font-weight: 700; }
+  label { display: block; font-weight: 600; margin: 10px 0 4px; }
+  input { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); color: var(--tinta); }
+  button { margin-top: 16px; width: 100%; font: inherit; font-weight: 700; padding: 12px; border: 0; border-radius: 8px; background: var(--azul); color: #fff; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+  .revelado { margin-top: 16px; padding: 14px; border-radius: 8px; border: 1px solid #cf222e; background: #ffebe9; color: #1f2328; }
+  .demo { position: fixed; left: 0; right: 0; bottom: 0; background: #1f2328; color: #fff; padding: 10px 16px; font-size: 14px; text-align: center; }
+  .demo a { color: #9ecbff; }
+</style>
+</head>
+<body>
+<header><div class="marca">Banco Azul</div></header>
+<main>
+  <div class="cartao">
+    <h1>Atualização de segurança</h1>
+    <p>Detectamos um acesso incomum à sua conta. <span class="urgente">Confirme seus dados em até 24 horas para evitar o bloqueio.</span></p>
+    <form id="form" autocomplete="off">
+      <label for="cpf">CPF</label>
+      <input id="cpf" inputmode="numeric" placeholder="000.000.000-00" />
+      <label for="senha">Senha do app</label>
+      <input id="senha" type="password" placeholder="••••••" />
+      <label for="codigo">Código recebido por SMS</label>
+      <input id="codigo" inputmode="numeric" placeholder="000000" />
+      <button type="submit">Confirmar e desbloquear</button>
+    </form>
+    <div id="revelado" class="revelado" role="alert" hidden>
+      <strong>Isto era um golpe de demonstração.</strong> Num site falso de verdade, o CPF, a senha e o código iriam
+      direto para o golpista, que entraria na sua conta. Aqui nada foi enviado nem guardado.
+      Repare no endereço: <strong>banc0azul-demo</strong>, com o número zero no lugar do "o".
+      O site oficial é <a href="https://bancoazul-demo.github.io/">bancoazul-demo.github.io</a>.
+    </div>
+  </div>
+</main>
+<div class="demo" role="note"><strong>SITE FALSO DE DEMONSTRAÇÃO</strong> (projeto <a href="https://gabrielmorass.github.io/mineirinhos/">É oficial?</a>, Hacklab Glina 2026). Ele imita o Banco Azul, uma empresa fictícia. Não digite dados reais: nada é enviado.</div>
+<script>
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    for (const id of ['cpf', 'senha', 'codigo']) document.getElementById(id).value = '';
+    document.getElementById('revelado').hidden = false;
+  });
+</script>
+</body>
+</html>
